@@ -1,0 +1,25 @@
+# Advanced Prompt Generator - Core Dependencies
+# Python 3.11+ required
+
+# NLP & ML
+spacy>=3.7.0
+transformers>=4.35.0
+sentence-transformers>=2.2.0
+scikit-learn>=1.3.0
+nltk>=3.8.1
+textstat>=0.7.3
+
+# Web Frameworks
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+gradio>=4.0.0
+
+# Data & Utilities
+pydantic>=2.5.0
+numpy>=1.24.0
+loguru>=0.7.0
+python-multipart>=0.0.6
+
+# Optional: heavier models (uncomment if GPU available)
+# torch>=2.1.0
+# tensorflow>=2.15.0

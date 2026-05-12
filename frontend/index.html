@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Prompt Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- HEADER -->
+        <header class="site-header">
+            <div class="header-inner">
+                <h1 class="site-title">ADVANCED PROMPT GENERATOR</h1>
+                <p class="site-subtitle">Transform weak prompts into elite AI instructions</p>
+                <div class="header-accent"></div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-grid">
+            <!-- LEFT COLUMN: INPUT & CONTROLS -->
+            <section class="column input-column">
+                <div class="card input-card">
+                    <div class="card-header">
+                        <span class="card-number">01</span>
+                        <h2 class="card-title">RAW PROMPT</h2>
+                    </div>
+                    <div class="card-body">
+                        <textarea 
+                            id="promptInput" 
+                            class="prompt-textarea" 
+                            placeholder="Paste your vague, incomplete, or weak prompt here..."
+                            rows="10"
+                        ></textarea>
+
+                        <div class="controls-row">
+                            <div class="control-group">
+                                <label for="domainSelect" class="control-label">DOMAIN OVERRIDE</label>
+                                <select id="domainSelect" class="control-select">
+                                    <option value="">Auto-detect</option>
+                                    <option value="coding">Coding</option>
+                                    <option value="writing">Writing</option>
+                                    <option value="business">Business</option>
+                                    <option value="research">Research</option>
+                                    <option value="marketing">Marketing</option>
+                                    <option value="cybersecurity">Cybersecurity</option>
+                                    <option value="ai_ml">AI / ML</option>
+                                    <option value="education">Education</option>
+                                    <option value="storytelling">Storytelling</option>
+                                    <option value="data_science">Data Science</option>
+                                    <option value="devops">DevOps</option>
+                                    <option value="legal">Legal</option>
+                                    <option value="startup">Startup</option>
+                                    <option value="architecture">Architecture</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="levelSelect" class="control-label">LEVEL</label>
+                                <select id="levelSelect" class="control-select">
+                                    <option value="advanced">Advanced</option>
+                                    <option value="standard">Standard</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="button-row">
+                            <button id="enhanceBtn" class="btn btn-primary">
+                                <span class="btn-text">ENHANCE PROMPT</span>
+                                <span class="btn-icon">→</span>
+                            </button>
+                            <button id="clearBtn" class="btn btn-secondary">CLEAR</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANALYSIS CARD -->
+                <div class="card analysis-card" id="analysisCard" style="display:none;">
+                    <div class="card-header">
+                        <span class="card-number">02</span>
+                        <h2 class="card-title">ANALYSIS</h2>
+                    </div>
+                    <div class="card-body" id="analysisBody">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- HISTORY CARD -->
+                <div class="card history-card">
+                    <div class="card-header">
+                        <span class="card-number">03</span>
+                        <h2 class="card-title">HISTORY</h2>
+                        <button id="refreshHistoryBtn" class="btn btn-small">↻</button>
+                        <button id="clearHistoryBtn" class="btn btn-small btn-danger">✕</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="historyList" class="history-list">
+                            <p class="empty-state">No history yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: OUTPUT -->
+            <section class="column output-column">
+                <!-- QUALITY BAR -->
+                <div class="quality-bar" id="qualityBar" style="display:none;">
+                    <div class="badge badge-quality" id="badgeQuality">Q: 0.0</div>
+                    <div class="badge badge-readability" id="badgeReadability">R: 0.0</div>
+                    <div class="badge badge-confidence" id="badgeConfidence">C: 0.0</div>
+                    <div class="badge badge-time" id="badgeTime">0ms</div>
+                </div>
+
+                <!-- ENHANCED PROMPT CARD -->
+                <div class="card output-card" id="outputCard" style="display:none;">
+                    <div class="card-header">
+                        <span class="card-number">04</span>
+                        <h2 class="card-title">ENHANCED PROMPT</h2>
+                        <button class="btn btn-small" id="copyEnhancedBtn">COPY</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="enhancedOutput" class="output-text"></div>
+                    </div>
+                </div>
+
+                <!-- TABS -->
+                <div class="tabs-wrapper" id="tabsWrapper" style="display:none;">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="requirements">REQUIREMENTS</button>
+                        <button class="tab-btn" data-tab="constraints">CONSTRAINTS</button>
+                        <button class="tab-btn" data-tab="format">FORMAT</button>
+                        <button class="tab-btn" data-tab="references">REFERENCES</button>
+                        <button class="tab-btn" data-tab="thought">THOUGHT</button>
+                    </div>
+
+                    <div class="tabs-body">
+                        <div class="tab-panel active" id="tab-requirements">
+                            <div id="requirementsOutput" class="output-list"></div>
+                        </div>
+                        <div class="tab-panel" id="tab-constraints">
+                            <div id="constraintsOutput" class="output-list"></div>
+                        </div>
+                        <div class="tab-panel" id="tab-format">
+                            <div id="formatOutput" class="output-text"></div>
+                        </div>
+                        <div class="tab-panel" id="tab-references">
+                            <div id="referencesOutput" class="output-list"></div>
+                        </div>
+                        <div class="tab-panel" id="tab-thought">
+                            <div id="thoughtOutput" class="output-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXPORT CARD -->
+                <div class="card export-card" id="exportCard" style="display:none;">
+                    <div class="card-header">
+                        <span class="card-number">05</span>
+                        <h2 class="card-title">EXPORT</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="button-row">
+                            <button id="exportMdBtn" class="btn btn-accent">EXPORT MARKDOWN</button>
+                            <button id="exportJsonBtn" class="btn btn-accent-2">EXPORT JSON</button>
+                        </div>
+                        <textarea id="exportOutput" class="export-textarea" rows="8" readonly></textarea>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <p>ADVANCED PROMPT GENERATOR v1.0.0 — BUILT FOR AI ENGINEERS</p>
+        </footer>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+        <div class="loading-box">
+            <div class="loading-text">ANALYZING & ENHANCING</div>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" style="display:none;"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
